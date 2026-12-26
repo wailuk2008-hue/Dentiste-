@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Sabrina Aribi - Chirurgien-dentiste à Bordj Bou Arreridj</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1f2d3d;background:#f5fafc;line-height:1.6}
+header{background:linear-gradient(135deg,#0b5f7a,#1aa0b8);color:#fff;text-align:center;padding:56px 18px}
+header h1{margin:0 0 6px;font-size:32px}
+header p{margin:6px 0 20px;font-size:18px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#0b5f7a;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:30px;margin:6px;border:0;font-size:16px;cursor:pointer}
+.btn.dark{background:#0b5f7a;color:#fff}
+section{max-width:900px;margin:auto;padding:36px 18px}
+h2{color:#0b5f7a;text-align:center;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card h3{margin:0 0 8px;color:#0b5f7a}
+form{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,.07);max-width:480px;margin:auto}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #c5d6dc;border-radius:8px;font-size:16px}
+form button{width:100%;margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+.info{text-align:center}
+footer{text-align:center;font-size:13px;padding:20px;color:#5b6b78}
+</style>
+</head>
+<body>
+<header>
+<h1>Dr Sabrina Aribi</h1>
+<p>Chirurgien-dentiste · Chirurgie buccale</p>
+<p>Bordj Bou Arreridj</p>
+<a class="btn" href="#rdv">Prendre rendez-vous</a>
+<a class="btn" href="tel:+213779645104">Appeler le cabinet</a>
+</header>
+
+<section>
+<h2>Nos soins</h2>
+<div class="cards">
+<div class="card"><h3>Dents en céramique</h3><p>Un sourire naturel, esthétique et durable.</p></div>
+<div class="card"><h3>Orthodontie</h3><p>Appareils dentaires pour aligner vos dents, à tout âge.</p></div>
+<div class="card"><h3>Chirurgie buccale</h3><p>Des actes réalisés avec précision, dans le respect de votre confort.</p></div>
+</div>
+</section>
+
+<section id="galerie" style="display:none">
+<h2>Le cabinet</h2>
+<div class="grid" id="gallery"></div>
+</section>
+
+<section id="rdv">
+<h2>Prendre rendez-vous</h2>
+<form id="form">
+<label for="nom">Nom et prénom</label>
+<input id="nom" required>
+<label for="tel">Numéro de téléphone</label>
+<input id="tel" type="tel" required>
+<label for="soin">Motif</label>
+<select id="soin">
+<option>Consultation</option>
+<option>Dents en céramique</option>
+<option>Orthodontie</option>
+<option>Chirurgie buccale</option>
+</select>
+<label for="date">Jour souhaité</label>
+<input id="date" type="date" required>
+<button class="btn dark" type="submit">Envoyer la demande</button>
+</form>
+<p style="text-align:center;font-size:13px">Votre demande est envoyée par WhatsApp. Le cabinet vous confirmera l'horaire.</p>
+</section>
+
+<section class="info">
+<h2>Nous trouver</h2>
+<p>Près de l'ancienne mosquée, en face de la sûreté centrale, centre-ville de Bordj Bou Arreridj.</p>
+<p>Téléphone : 0779 645 104</p>
+<a class="btn dark" href="https://www.instagram.com/sabrina.aribi.dentiste">Instagram</a>
+</section>
+
+<footer>Maquette de démonstration</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var msg="Bonjour Dr Aribi, je souhaite prendre rendez-vous."
+   +"\nNom : "+document.getElementById("nom").value
+   +"\nTéléphone : "+document.getElementById("tel").value
+   +"\nMotif : "+document.getElementById("soin").value
+   +"\nJour souhaité : "+document.getElementById("date").value;
+  window.location.href="https://wa.me/213779645104?text="+encodeURIComponent(msg);
+});
+fetch("https://api.github.com/repos/wailuk2008-hue/dentiste/contents")
+.then(function(r){return r.json()})
+.then(function(files){
+  var g=document.getElementById("gallery"),n=0;
+  files.forEach(function(f){
+    if(/\.(png|jpe?g|webp)$/i.test(f.name)){
+      var i=document.createElement("img");
+      i.src=f.download_url;g.appendChild(i);n++;
+    }
+  });
+  if(n>0)document.getElementById("galerie").style.display="block";
+});
+</script>
+</body>
+</html>
